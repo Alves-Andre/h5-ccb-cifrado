@@ -81,50 +81,58 @@ class _HomeViewState extends State<HomeView> {
                 },
               ),
               Expanded(
-                child: ListView.builder(
-                  itemCount: hinosExibidos.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return ListTile(
-                      leading: Image.asset(
-                        'assets/icons/music-book.png',
-                        width: 20,
-                        height: 20,
-                      ),
-                      title: Text(hinosExibidos[index]["titulo"]),
-                      trailing: GestureDetector(
+                  child: ListView.builder(
+                itemCount: hinosExibidos.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      ListTile(
+                        leading: Image.asset(
+                          'assets/icons/music-book.png',
+                          width: 20,
+                          height: 20,
+                        ),
+                        title: Text(hinosExibidos[index]["titulo"]),
+                        trailing: GestureDetector(
+                          onTap: () {
+                            final numero = hinosExibidos[index]['numero'];
+                            final favorito =
+                                hinosExibidos[index]["favorito"] == 0;
+                            CustomSnackBar.showFavoriteSnackBar(
+                                context, favorito);
+                            DatabaseHelper.instance
+                                .toggleFavorite(numero, favorito);
+                            print(hinosExibidos[index]['numero']);
+                            _initializeHinos();
+                          },
+                          child: hinosExibidos[index]['favorito'] == 1
+                              ? Image.asset(
+                                  "assets/icons/favorite-on.png",
+                                  width: 25,
+                                  height: 25,
+                                )
+                              : Image.asset(
+                                  "assets/icons/favorite-off.png",
+                                  width: 25,
+                                  height: 25,
+                                ),
+                        ),
                         onTap: () {
-                          final numero = hinosExibidos[index]['numero'];
-                          final favorito = hinosExibidos[index]["favorito"] == 0;
-                          CustomSnackBar.showFavoriteSnackBar(context, favorito);
-                          DatabaseHelper.instance.toggleFavorite(numero, favorito);
-                          print( hinosExibidos[index]['numero']);
-                          _initializeHinos();
-                        },
-                        child: hinosExibidos[index]['favorito'] == 1
-                            ? Image.asset(
-                                "assets/icons/favorite-on.png",
-                                width: 25,
-                                height: 25,
-                              )
-                            : Image.asset(
-                                "assets/icons/favorite-off.png",
-                                width: 25,
-                                height: 25,
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => HinoView(
+                                index: (index + 1).toString().padLeft(3, '0'),
                               ),
+                            ),
+                          );
+                        },
                       ),
-                      shape: Border(bottom: BorderSide(color: Colors.black)),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => HinoView(index: (index+1).toString().padLeft(3, '0'),),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                ),
-              ),
+                      Divider(height: 1, color: Colors.black),
+                    ],
+                  );
+                },
+              )),
             ],
           ),
         ),

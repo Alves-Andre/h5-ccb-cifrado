@@ -34,9 +34,9 @@ class MenuDrawer extends StatelessWidget {
             title: Text('Home'),
             onTap: () {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomeView()),
-                );
+                context,
+                MaterialPageRoute(builder: (context) => HomeView()),
+              );
             },
           ),
           ListTile(
@@ -44,9 +44,9 @@ class MenuDrawer extends StatelessWidget {
             title: Text('Favoritos'),
             onTap: () {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => FavoriteView()),
-                );
+                context,
+                MaterialPageRoute(builder: (context) => FavoriteView()),
+              );
             },
           ),
           ListTile(
@@ -54,9 +54,9 @@ class MenuDrawer extends StatelessWidget {
             title: Text('Avaliar'),
             onTap: () {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const RateView()),
-                );
+                context,
+                MaterialPageRoute(builder: (context) => const RateView()),
+              );
             },
           ),
           ListTile(
@@ -64,9 +64,9 @@ class MenuDrawer extends StatelessWidget {
             title: Text('Doação'),
             onTap: () {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const DonateView()),
-                );
+                context,
+                MaterialPageRoute(builder: (context) => const DonateView()),
+              );
             },
           ),
           ListTile(
@@ -74,9 +74,9 @@ class MenuDrawer extends StatelessWidget {
             title: Text('Sobre'),
             onTap: () {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AboutView()),
-                );
+                context,
+                MaterialPageRoute(builder: (context) => const AboutView()),
+              );
               // Adicione a lógica para a tela Sobre
             },
           ),

@@ -6,23 +6,26 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class HinoView extends StatelessWidget {
   final String index;
-  HinoView({required this.index});
-
+  final String indice;
+  HinoView({required this.index}) : indice = index.padLeft(3, '0');
   @override
   Widget build(BuildContext context) {
-    
+    print(
+        "==============================================================================");
+    //print('assets/data/cifras/hino${indice}.html');
     return Scaffold(
       appBar: AppBar(
         title: Text('Hino View'),
       ),
       body: FutureBuilder<String>(
-        future: _loadHtmlFromAssets(),
+        future: _loadHtmlFromAssets(indice),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(
               child: CircularProgressIndicator(),
             );
           } else if (snapshot.hasError) {
+            print('assets/data/cifras/hino${indice}.html');
             return Center(
               child: Text('Erro ao carregar o hino.'),
             );
@@ -33,6 +36,8 @@ class HinoView extends StatelessWidget {
                 mimeType: 'text/html',
                 encoding: Encoding.getByName('utf-8'),
               ).toString(),
+              gestureNavigationEnabled: false,
+              zoomEnabled: false,
               javascriptMode: JavascriptMode.unrestricted,
             );
           }
@@ -41,9 +46,10 @@ class HinoView extends StatelessWidget {
     );
   }
 
-  Future<String> _loadHtmlFromAssets() async {
-    return await rootBundle.loadString('assets/data/cifras-hinario.html');
+  Future<String> _loadHtmlFromAssets(String indice) async {
+    return await rootBundle.loadString('assets/data/cifras/hino${indice}.html');
   }
+
   String _filtrarHino(String htmlContent) {
     String javaScriptCode = '''
       <script>
@@ -54,12 +60,22 @@ class HinoView extends StatelessWidget {
         }
         
         // Exibe apenas a tag <pre> com o ID desejado
-        var hino = document.getElementById("''' + index.toString() + '''");
+        var hino = document.getElementById("''' +
+        index.toString() +
+        '''");
         if (hino) {
             hino.style.display = "block";
         }
       </script>
+      <style>
+      * {
+        font-size: 30px;
+      }
+      b {
+        color: orange;
+      }
+      </style>
     ''';
-  return htmlContent + javaScriptCode;
-}
+    return htmlContent + javaScriptCode;
+  }
 }
