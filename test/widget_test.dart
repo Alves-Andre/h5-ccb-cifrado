@@ -19,7 +19,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('H5 CCB Cifra'), findsOneWidget);
+    expect(find.text('H5 Cifrado'), findsOneWidget);
     expect(find.text('Pesquisar'), findsOneWidget);
     expect(find.text('Hinário'), findsOneWidget);
     expect(find.text('Favoritos'), findsOneWidget);

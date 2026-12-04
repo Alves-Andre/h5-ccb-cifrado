@@ -62,23 +62,22 @@ class MenuDrawer extends StatelessWidget {
                 Container(
                   width: 52,
                   height: 52,
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(AppRadii.md),
                     border: Border.all(
                       color: AppColors.accentDarkMode.withValues(alpha: 0.65),
                       width: 1.5,
                     ),
                   ),
-                  child: const Icon(
-                    Icons.queue_music_rounded,
-                    color: AppColors.accentDarkMode,
-                    size: 30,
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    fit: BoxFit.cover,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 const Text(
-                  'H5 CCB Cifra',
+                  'H5 Cifrado',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,

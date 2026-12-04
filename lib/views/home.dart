@@ -77,7 +77,7 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       key: _scaffoldKey,
       appBar: CustomAppBar(
-        title: _showFavoritesOnly ? 'Favoritos' : 'H5 CCB Cifra',
+        title: _showFavoritesOnly ? 'Favoritos' : 'H5 Cifrado',
         subtitle: _showFavoritesOnly
             ? '$totalFavorites ${totalFavorites == 1 ? 'hino salvo' : 'hinos salvos'}'
             : 'Hinário 5 • Cifras para violão',

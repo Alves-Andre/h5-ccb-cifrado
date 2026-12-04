@@ -56,8 +56,8 @@ class _AboutViewState extends State<AboutView> {
                       Container(
                         width: 60,
                         height: 60,
+                        clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(AppRadii.md),
                           border: Border.all(
                             color: AppColors.accentDarkMode
@@ -65,10 +65,9 @@ class _AboutViewState extends State<AboutView> {
                             width: 1.5,
                           ),
                         ),
-                        child: const Icon(
-                          Icons.queue_music_rounded,
-                          color: AppColors.accentDarkMode,
-                          size: 34,
+                        child: Image.asset(
+                          'assets/images/logo.png',
+                          fit: BoxFit.cover,
                         ),
                       ),
                       const SizedBox(width: AppSpacing.lg),
@@ -77,7 +76,7 @@ class _AboutViewState extends State<AboutView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
-                              'H5 CCB Cifra',
+                              'H5 Cifrado',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
@@ -141,7 +140,7 @@ class _AboutViewState extends State<AboutView> {
                         ),
                         const SizedBox(height: AppSpacing.md),
                         Text(
-                          'O H5 CCB Cifra reúne hinos da Congregação Cristã no Brasil com cifras para violão. '
+                          'O H5 Cifrado reúne hinos da Congregação Cristã no Brasil com cifras para violão. '
                           'Foi desenvolvido para facilitar a rotina de músicos e instrumentistas, '
                           'oferecendo busca rápida por número ou título, favoritos e leitura confortável em modo claro ou modo palco.',
                           style: Theme.of(context).textTheme.bodyLarge,

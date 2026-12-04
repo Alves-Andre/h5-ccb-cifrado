@@ -95,7 +95,7 @@ class _RateViewState extends State<RateView> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      'Se você gostou do H5 CCB Cifra, avalie na loja de aplicativos. '
+                      'Se você gostou do H5 Cifrado, avalie na loja de aplicativos. '
                       'Seu retorno ajuda a melhorar continuamente o aplicativo para todos os músicos.',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyLarge,

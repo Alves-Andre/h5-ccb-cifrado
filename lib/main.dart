@@ -20,7 +20,7 @@ class H5CcbCifraApp extends StatelessWidget {
       valueListenable: ThemeController.instance,
       builder: (context, themeMode, _) {
         return MaterialApp(
-          title: 'H5 CCB Cifra',
+          title: 'H5 Cifrado',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,

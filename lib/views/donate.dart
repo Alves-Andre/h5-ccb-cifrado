@@ -79,7 +79,7 @@ class _DonateViewState extends State<DonateView> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Apoie o H5 CCB Cifra',
+                                    'Apoie o H5 Cifrado',
                                     style:
                                         Theme.of(context).textTheme.titleLarge,
                                   ),
