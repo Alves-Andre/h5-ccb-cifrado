@@ -1,28 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:h5_ccb_cifra/theme/app_theme.dart';
 
 class BottomNavigation extends StatelessWidget {
   final int selectedIndex;
-  final Function(int) onTabTapped;
+  final ValueChanged<int> onTabTapped;
 
-  BottomNavigation({required this.selectedIndex, required this.onTabTapped});
+  const BottomNavigation({
+    Key? key,
+    required this.selectedIndex,
+    required this.onTabTapped,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      items: <BottomNavigationBarItem>[
-        BottomNavigationBarItem(
-          icon: Icon(Icons.home, color: selectedIndex == 0 ? Color.fromARGB(210, 0, 0, 0) : Colors.grey),
-          label: 'Home',
+    final brightness = Theme.of(context).brightness;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(
+            color: AppColors.borderColor(brightness),
+            width: 1,
+          ),
         ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.favorite, color: selectedIndex == 1 ? Colors.black : Colors.grey),
-          label: 'Favoritos',
-        ),
-      ],
-      currentIndex: selectedIndex,
-      selectedItemColor: Colors.black,
-      unselectedItemColor: Colors.grey,
-      onTap: onTabTapped,
+      ),
+      child: NavigationBar(
+        selectedIndex: selectedIndex,
+        onDestinationSelected: onTabTapped,
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.library_music_outlined),
+            selectedIcon: Icon(Icons.library_music_rounded),
+            label: 'Hinário',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_outline_rounded),
+            selectedIcon: Icon(Icons.favorite_rounded),
+            label: 'Favoritos',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.music_note_outlined),
+            selectedIcon: Icon(Icons.music_note_rounded),
+            label: 'Acordes',
+          ),
+        ],
+      ),
     );
   }
 }

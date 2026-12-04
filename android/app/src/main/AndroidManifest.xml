@@ -1,8 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.cifras.ccb">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="Cifras CCB"
+        android:label="H5 Cifrado"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"
