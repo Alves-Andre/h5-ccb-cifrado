@@ -1,30 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:h5_ccb_cifra/views/home.dart';
 import 'package:h5_ccb_cifra/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(HomeView());
+  testWidgets('H5CcbCifraApp renders branded home screen and navigates to Acordes',
+      (WidgetTester tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.pumpWidget(const H5CcbCifraApp());
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('H5 CCB Cifra'), findsOneWidget);
+    expect(find.text('Pesquisar'), findsOneWidget);
+    expect(find.text('Hinário'), findsOneWidget);
+    expect(find.text('Favoritos'), findsOneWidget);
+    expect(find.text('Acordes'), findsOneWidget);
+
+    // Navega para a aba Acordes
+    await tester.tap(find.text('Acordes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Principais acordes para violão'), findsOneWidget);
+    expect(find.text('Maiores'), findsOneWidget);
+    expect(find.text('Menores'), findsOneWidget);
+    expect(find.text('C'), findsOneWidget);
+    expect(find.text('Dó Maior'), findsOneWidget);
+
+    // Abre o modal de detalhes de um acorde sem overflow
+    await tester.tap(find.text('Dó Maior'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Notas do acorde'), findsOneWidget);
+    expect(find.text('Dó • Mi • Sol'), findsOneWidget);
   });
 }
